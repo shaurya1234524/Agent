@@ -1,0 +1,6 @@
+{% load static %}
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · AgentOS</title><link rel="stylesheet" href="{% static 'agent/css/app.css' %}"></head>
+<body class="login-page"><main class="login-card"><a class="brand login-brand" href="#"><span class="brand-mark">A</span><span>Agent<span class="brand-light">OS</span></span></a><h1>Welcome back</h1><p class="muted">Sign in to your private agent workspace.</p>
+{% if form.errors %}<div class="alert error">Username or password is incorrect.</div>{% endif %}
+<form method="post">{% csrf_token %}<label for="id_username">Username</label><input id="id_username" name="username" autocomplete="username" required autofocus><label for="id_password">Password</label><input id="id_password" name="password" type="password" autocomplete="current-password" required><input type="hidden" name="next" value="{{ next }}"><button class="button primary full-button" type="submit">Sign in</button></form>
+<p class="login-hint">Local setup: create an account with <code>python manage.py createsuperuser</code>.</p></main></body></html>

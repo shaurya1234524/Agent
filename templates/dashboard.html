@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Overview{% endblock %}{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">YOUR CONTROL CENTER</div><h1>Agent overview</h1><p>Monitor work, review outcomes, and keep your agent on track.</p></div><a class="button primary" href="/chat/">＋ New task</a></div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon violet">↗</span></div><strong id="statTotal">—</strong><small>All recorded executions</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="statCompleted">—</strong><small>Successfully completed</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Failed</span><span class="stat-icon red">!</span></div><strong id="statFailed">—</strong><small>Need a closer look</small></article>
+  <article class="stat-card"><div class="stat-top"><span>Success rate</span><span class="stat-icon blue">◌</span></div><strong><span id="statRate">—</span><small class="unit">%</small></strong><div class="mini-track"><i id="successBar"></i></div></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest agent runs</p></div><a class="text-link" href="/traces/">All traces →</a></div><div id="recentTasks" class="activity-list"><div class="empty-state">Loading activity…</div></div></section>
+  <section class="panel status-panel"><div class="panel-heading"><div><h2>Agent status</h2><p>Runtime configuration</p></div><span class="status-dot"></span></div><div class="status-block"><div class="status-orb">✳</div><h3 id="providerStatus">Ready to work</h3><p id="providerDescription">Your agent is available for a new task.</p></div><div class="status-row"><span>Tasks running</span><strong id="statRunning">0</strong></div><div class="status-row"><span>Average duration</span><strong id="avgDuration">—</strong></div><a class="button secondary full-button" href="/workspace/">Explore workspace</a></section>
+</div>
+<section class="callout"><div class="callout-symbol">✦</div><div><strong>Give your agent a goal</strong><p>It can search approved files and memories, calculate values, look up web sources, and track tasks.</p></div><a class="text-link" href="/chat/">Start a conversation →</a></section>
+<script>document.addEventListener("DOMContentLoaded",()=>AgentOS.loadDashboard())</script>
+{% endblock %}

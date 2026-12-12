@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Agent chat{% endblock %}{% block breadcrumb %}Agent chat{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">TASK EXECUTION</div><h1>Chat with your agent</h1><p>Describe a goal. The agent plans, uses permitted tools, and records each step.</p></div><button id="newChat" class="button secondary">＋ New conversation</button></div>
+<div class="chat-layout">
+  <section class="panel chat-panel"><div class="chat-header"><div class="agent-avatar">✳</div><div><strong>Agent assistant</strong><small><i class="online-dot"></i> Ready · tools and memory enabled</small></div><span class="secure-tag">Private workspace</span></div>
+    <div id="chatMessages" class="chat-messages"><div class="welcome-message"><div class="welcome-orb">✳</div><h2>What would you like to accomplish?</h2><p>I can reason through tasks and use my approved tools along the way.</p><div class="suggestions"><button data-prompt="Calculate 144 / 12">Calculate 144 ÷ 12</button><button data-prompt="Search the web for current information about Django REST Framework">Search the web</button><button data-prompt="What do you remember about my preferences?">Search my memory</button></div></div></div>
+    <form id="chatForm" class="chat-composer"><textarea id="chatInput" rows="1" maxlength="5000" placeholder="Describe a task for your agent…" required></textarea><div class="composer-footer"><span>Enter to send · Shift + Enter for a new line</span><button id="sendButton" class="button primary send-button" type="submit">Run task <span>↑</span></button></div></form>
+  </section>
+  <aside class="panel trace-preview"><div class="panel-heading"><div><h2>Execution trace</h2><p>Observable actions, not hidden reasoning</p></div><span class="trace-live" id="traceStatus">IDLE</span></div><div id="liveTrace" class="live-trace"><div class="trace-placeholder"><span>↳</span><strong>Trace appears here</strong><small>Submit a goal to see the plan and tool activity.</small></div></div><div class="trace-foot"><span>Iteration limit</span><strong id="iterationSetting">—</strong></div></aside>
+</div>
+<script>document.addEventListener("DOMContentLoaded",()=>AgentOS.initChat())</script>
+{% endblock %}

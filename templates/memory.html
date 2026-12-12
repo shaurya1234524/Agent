@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Memory{% endblock %}{% block breadcrumb %}Memory{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">PERSISTENT CONTEXT</div><h1>Memory manager</h1><p>Review and remove facts, preferences, and task episodes stored for your account.</p></div></div>
+<section class="panel memory-panel"><div class="panel-heading"><div><h2>Stored memories</h2><p id="memoryCount">Your private memory records</p></div><form id="memorySearch" class="search-form"><input id="memoryQuery" type="search" placeholder="Search memories…"><button class="button secondary" type="submit">Search</button></form></div><div id="memoryList" class="memory-list"><div class="empty-state">Loading memories…</div></div></section>
+<section class="panel conversation-history-panel"><div class="panel-heading"><div><h2>Conversation history</h2><p>Recent chats and their saved messages</p></div></div><div id="conversationList" class="conversation-list"><div class="empty-state">Loading conversation history…</div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>AgentOS.loadMemories())</script>
+{% endblock %}

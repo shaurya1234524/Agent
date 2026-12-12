@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Execution traces{% endblock %}{% block breadcrumb %}Execution traces{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">OBSERVABILITY</div><h1>Execution traces</h1><p>Inspect plans, decisions, tool inputs and outputs, failures, and duration.</p></div><button class="button secondary" id="refreshTraces">↻ Refresh</button></div>
+<div class="trace-page-grid"><section class="panel trace-list-panel"><div class="panel-heading"><div><h2>Recent runs</h2><p>Choose an execution to inspect</p></div></div><div id="traceTaskList" class="trace-task-list"><div class="empty-state">Loading traces…</div></div></section><section class="panel trace-detail-panel"><div id="traceDetail"><div class="trace-placeholder"><span>↳</span><strong>Select an execution</strong><small>Detailed observable events will appear here.</small></div></div></section></div>
+<script>document.addEventListener("DOMContentLoaded",()=>AgentOS.loadTraces())</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AgentOS{% endblock %} · AgentOS</title>
+  <link rel="stylesheet" href="{% static 'agent/css/app.css' %}">
+  <script defer src="{% static 'agent/js/app.js' %}"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">A</span><span>Agent<span class="brand-light">OS</span></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav>
+      <a class="nav-link {% if page == 'dashboard' %}active{% endif %}" href="/"><span>◫</span> Overview</a>
+      <a class="nav-link {% if page == 'chat' %}active{% endif %}" href="/chat/"><span>✳</span> Agent chat</a>
+      <a class="nav-link {% if page == 'workspace' %}active{% endif %}" href="/workspace/"><span>⌘</span> Workspace</a>
+      <a class="nav-link {% if page == 'memory' %}active{% endif %}" href="/memory/"><span>▤</span> Memory</a>
+      <a class="nav-link {% if page == 'traces' %}active{% endif %}" href="/traces/"><span>↳</span> Execution traces</a>
+    </nav>
+    <div class="nav-caption secondary-caption">IMPROVE</div>
+    <nav>
+      <a class="nav-link {% if page == 'diagnostics' %}active{% endif %}" href="/diagnostics/"><span>⌁</span> Diagnostics</a>
+      <a class="nav-link {% if page == 'evaluations' %}active{% endif %}" href="/evaluations/"><span>▥</span> Evaluations</a>
+      <a class="nav-link {% if page == 'settings' %}active{% endif %}" href="/settings/"><span>⚙</span> Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-chip"><span class="avatar">{{ request.user.username|slice:":1"|upper }}</span><div><strong>{{ request.user.username }}</strong><small>Personal workspace</small></div></div>
+      <form method="post" action="/logout/">{% csrf_token %}<button class="logout-button" type="submit">Sign out</button></form>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" aria-label="Toggle navigation">☰</button><div class="crumb">AgentOS <span>/</span> {% block breadcrumb %}Overview{% endblock %}</div><div class="top-actions"><span class="provider-pill"><i></i><span id="providerLabel">Agent ready</span></span><button class="icon-button" id="themeToggle" aria-label="Toggle theme">☼</button></div></header>
+    <section class="content">{% block content %}{% endblock %}</section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script>window.AGENT_CSRF="{{ csrf_token }}";</script>
+</body>
+</html>
